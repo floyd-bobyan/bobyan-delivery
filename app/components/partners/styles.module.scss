@@ -1,0 +1,75 @@
+@import "../../variables.scss";
+
+.partners-section {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 40px;
+    padding: 30px 0px;
+    box-sizing: border-box;
+    background-color: $white-color;
+
+    .section-title {
+        font-size: 24px;
+        font-weight: 900;
+        font-style: italic;
+        color: $primary-color;
+    }
+
+    .partner-slider {
+        overflow: hidden;
+        white-space: nowrap;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .partner-track {
+            height: 60px;
+            display: flex;
+            width: 100%;
+            animation: scroll 25s linear infinite;
+
+            img {
+                height: 100%;
+                width: auto;
+                margin: 0 60px; // tighter spacing
+                object-fit: contain;
+            }
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+    }
+}
+
+@media (max-width: $tab-width) {
+    .partners-section {
+        padding: 50px 0px;
+        gap: 20px;
+
+        .section-title {
+            font-size: 18px;
+        }
+
+        .partner-slider {
+            .partner-track {
+                height: 30px;
+                animation: scroll 10s linear infinite;
+
+                img {
+                    margin: 0px 20px;
+                }
+            }
+        }
+    }
+}

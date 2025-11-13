@@ -1,0 +1,243 @@
+@import "../../variables.scss";
+
+.section-main {
+    width: 100vw;
+    max-width: 1450px;
+    height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    gap: 20px;
+    padding: 20px;
+    margin: 100px auto;
+    box-sizing: border-box;
+    z-index: 0;
+
+    &.EN {
+        flex-direction: row;
+    }
+
+    &.AE {
+        flex-direction: row-reverse;
+
+        .text-section {
+            align-items: flex-end;
+            text-align: right;
+
+            .buttons-container {
+                flex-direction: row-reverse;
+            }
+        }
+
+        .image-section {
+            transform: scaleX(-1);
+        }
+    }
+
+    .text-section {
+        width: 50%;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+        color: $primary-color;
+
+        .title-1 {
+            font-size: 60px;
+            font-weight: 800;
+        }
+
+        .title-2 {
+            font-size: 70px;
+            font-weight: 800;
+
+            span {
+                color: $accent-color;
+            }
+        }
+
+        .description {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .highlight-text {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 15px 0px;
+        }
+
+        .buttons-container {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            margin: 20px 0px;
+
+            .button {
+                padding: 10px 25px;
+                box-sizing: border-box;
+                border-radius: 100px;
+                border: 2px solid $primary-color;
+                font-weight: 600;
+                cursor: pointer;
+
+                &:hover {
+                    border-color: $accent-color;
+                }
+
+                &.rider-button {
+                    background-color: $primary-color;
+                    color: $white-color;
+
+                    &:hover {
+                        background-color: $accent-color;
+                    }
+                }
+
+                &.partner-button {
+                    &:hover {
+                        color: $accent-color;
+                    }
+                }
+            }
+        }
+
+        .stats-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: row;
+            gap: 100px;
+            padding: 20px 0px;
+            box-sizing: border-box;
+
+            .stats-wrapper {
+                display: flex;
+                align-items: flex-start;
+                justify-content: flex-start;
+                flex-direction: column;
+                gap: 5px;
+
+                .count {
+                    font-size: 28px;
+                    font-weight: 800;
+                }
+
+                .stat-description {
+                    width: 70px;
+                    font-size: 14px;
+                    line-height: 20px;
+                }
+            }
+        }
+    }
+
+    .image-section {
+        width: 50%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            width: 100%;
+            height: auto;
+            animation: floatyMove 1s ease-in-out infinite;
+        }
+
+        /* 🔹 Keyframes for smooth up-down motion */
+        @keyframes floatyMove {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px); // move up slightly
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+    }
+}
+
+@media (max-width: $tab-width) {
+    .section-main {
+        width: 100vw;
+        height: fit-content;
+        flex-direction: column !important;
+        text-align: center;
+        margin: 20px auto;
+
+        .text-section {
+            width: 100%;
+            min-height: 100vh;
+            padding-top: 50px;
+            box-sizing: border-box;
+
+            .title-1 {
+                width: 100%;
+                font-size: 32px;
+                margin-bottom: -5px;
+            }
+
+            .title-2 {
+                width: 100%;
+                font-size: 52px;
+                line-height: 70px;
+            }
+
+            .description {
+                font-size: 14px;
+                line-height: 18px;
+                margin-top: 10px;
+            }
+
+            .highlight-text {
+                width: 100%;
+                font-size: 20px;
+                font-weight: 800;
+                margin: 15px 0px;
+            }
+
+            .buttons-container {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: row;
+
+                .button {
+                    width: 100%;
+                    padding: 7px 20px;
+                    font-size: 14px;
+                }
+            }
+
+            .stats-container {
+                width: 100%;
+
+                .stats-wrapper {
+                    text-align: center;
+
+                    .count {
+                        width: 100%;
+                    }
+
+                    .stat-description {
+                        width: fit-content;
+                    }
+                }
+            }
+        }
+
+        .image-section {
+            width: 100%;
+        }
+    }
+}

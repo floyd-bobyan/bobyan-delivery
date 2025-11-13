@@ -1,0 +1,130 @@
+@import "../../variables.scss";
+
+.header-main {
+    height: 60px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 10px 20px;
+    box-sizing: border-box;
+    background-color: $faded-white;
+    position: fixed;
+    top: 0;
+    color: $primary-color;
+    z-index: 1;
+
+    .logo-section {
+        height: 100%;
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            height: 100%;
+            width: auto;
+        }
+    }
+
+    .menu-section {
+        width: fit-content;
+        min-width: 75vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .nav-list {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: row;
+            gap: 50px;
+
+            &.desktop-menu {
+                display: flex;
+            }
+
+            &.mobile-menu {
+                display: none;
+                background-color: $white-color;
+            }
+
+            .nav-menu {
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+
+                &:hover {
+                    color: $accent-color;
+                }
+            }
+        }
+    }
+
+    .lang-section {
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+
+        .lang-dropdown-container {
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .mobile-bar {
+            display: none;
+            cursor: pointer;
+            font-size: 20px;
+        }
+    }
+}
+
+@media (max-width: $tab-width) {
+    .header-main {
+        background-color: $white-color;
+
+        .menu-section {
+            height: fit-content;
+            width: 100vw;
+            position: fixed;
+            top: 50px;
+            left: 0;
+            margin: auto;
+            background-color: $faded-white;
+
+            .nav-list {
+                height: 100vh !important;
+                height: 100%;
+                width: 100%;
+
+                &.desktop-menu {
+                    display: none;
+                }
+
+                &.mobile-menu {
+                    margin: auto;
+                    display: flex;
+                    align-items: center;
+                    flex-direction: column;
+                }
+
+                .nav-menu {
+                    font-size: 20px;
+                }
+            }
+        }
+
+        .lang-section {
+            width: 100vw;
+
+            .mobile-bar {
+                display: flex;
+            }
+        }
+    }
+}

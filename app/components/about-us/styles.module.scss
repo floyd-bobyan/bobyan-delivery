@@ -1,0 +1,54 @@
+@import "../../variables.scss";
+
+.section-main {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 50px;
+    box-sizing: border-box;
+    margin: auto;
+
+    .logo-container {
+        height: 40vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            height: 100%;
+            width: auto;
+        }
+    }
+
+    .paragraph {
+        width: 65%;
+        padding: 40px 0px 20px;
+        box-sizing: border-box;
+        text-align: center;
+        color: $primary-color;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 30px;
+
+        &:last-child {
+            width: 50%;
+            padding: 10px 0px;
+        }
+    }
+}
+
+@media (max-width: $tab-width) {
+    .section-main {
+        .paragraph {
+            font-size: 14px;
+            width: 100%;
+
+            &:last-child {
+                width: 90%;
+            }
+        }
+    }
+}
